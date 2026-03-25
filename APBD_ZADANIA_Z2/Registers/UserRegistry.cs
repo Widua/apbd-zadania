@@ -52,6 +52,11 @@ public class UserRegistry
 
         return result;
     }
+
+    public int GenerateId()
+    {
+        return !_users.Any() ? 1 : _users.Select(x => x.Id).Max() + 1;
+    }
 }
 
 public class UserDoesNotExistException : Exception

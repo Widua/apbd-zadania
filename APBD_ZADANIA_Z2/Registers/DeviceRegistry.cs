@@ -40,4 +40,9 @@ public class DeviceRegistry
                 return device;
         return null;
     }
+
+    public int GenerateId()
+    {
+        return !_devices.Any() ? 1 : _devices.Select(x => x.Id).Max() + 1;
+    }
 }
