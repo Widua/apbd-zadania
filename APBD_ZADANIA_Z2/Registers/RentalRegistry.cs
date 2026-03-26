@@ -6,6 +6,7 @@ public class RentalRegistry
 {
     private static RentalRegistry? _instance;
     private readonly List<Rental> _rentals;
+    public readonly string RentalTableHeader = "ID | UserID | DeviceId | StartDate | EndDate | ReturnDate | Cost";
 
     private RentalRegistry()
     {

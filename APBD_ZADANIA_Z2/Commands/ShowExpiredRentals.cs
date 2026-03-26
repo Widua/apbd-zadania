@@ -13,7 +13,7 @@ public class ShowExpiredRentals : ICommand
 
     public void Execute()
     {
-        Console.WriteLine("ID | UserID | DeviceId | StartDate | EndDate | ReturnDate | Cost");
+        Console.WriteLine(_rentalRegistry.RentalTableHeader);
         _rentalRegistry.GetExpiredRentals().ForEach(Console.WriteLine);
     }
 }

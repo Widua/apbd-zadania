@@ -6,6 +6,7 @@ public class UserRegistry
 {
     private static UserRegistry? _instance;
     private readonly List<User> _users;
+    public readonly string UserTableHeader = "ID | Type | Name | Surname";
 
     private UserRegistry()
     {

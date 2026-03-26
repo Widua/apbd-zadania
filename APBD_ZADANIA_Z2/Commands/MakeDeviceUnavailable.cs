@@ -21,6 +21,7 @@ public class MakeDeviceUnavailable : ICommand
             return;
         }
 
+        Console.WriteLine(_deviceRegistry.DevicesTableHeader);
         Console.WriteLine("Wybierz urządzenie które przestaje być dostępne");
         foreach (var device in available) Console.WriteLine(device);
 

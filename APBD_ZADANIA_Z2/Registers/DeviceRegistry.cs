@@ -6,6 +6,7 @@ public class DeviceRegistry
 {
     private static DeviceRegistry? _instance;
     private readonly List<Device> _devices;
+    public readonly string DevicesTableHeader = "ID | Name | Model | Device Status | ";
 
     private DeviceRegistry()
     {

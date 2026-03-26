@@ -14,7 +14,7 @@ public class ReturnDevice : ICommand
     public void Execute()
     {
         Console.WriteLine("Wybierz wypozyczenie do zwrotu");
-        Console.WriteLine("ID | UserID | DeviceId | StartDate | EndDate | ReturnDate | Cost");
+        Console.WriteLine(_rentalRegistry.RentalTableHeader);
         _rentalRegistry.GetActiveRentals().ForEach(Console.WriteLine);
 
         var rentalIdStr = Console.ReadLine();

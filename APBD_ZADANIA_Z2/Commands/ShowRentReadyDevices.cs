@@ -15,6 +15,7 @@ public class ShowRentReadyDevices : ICommand
     public void Execute()
     {
         var available = _deviceRegistry.GetDevicesByStatus(DeviceStatus.InStorage);
+        Console.WriteLine(_deviceRegistry.DevicesTableHeader);
         foreach (var device in available) Console.WriteLine(device);
     }
 }

@@ -13,6 +13,7 @@ public class ShowAllDevices : ICommand
 
     public void Execute()
     {
+        Console.WriteLine(_deviceRegistry.DevicesTableHeader);
         var devices = _deviceRegistry.GetAllDevices();
         foreach (var device in devices) Console.WriteLine(device);
     }

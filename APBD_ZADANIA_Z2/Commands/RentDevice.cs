@@ -22,6 +22,7 @@ public class RentDevice : ICommand
     public void Execute()
     {
         Console.WriteLine("Wybierz użytkownika: ");
+        Console.WriteLine(_userRegistry.UserTableHeader);
         _userRegistry.GetUsers().ForEach(Console.WriteLine);
         var UserIdInput = Console.ReadLine();
         if (!int.TryParse(UserIdInput, out var userId))
@@ -38,6 +39,7 @@ public class RentDevice : ICommand
         }
 
         Console.WriteLine("Wybierz urządzenie: ");
+        Console.WriteLine(_deviceRegistry.DevicesTableHeader);
         _deviceRegistry.GetDevicesByStatus(DeviceStatus.InStorage).ForEach(Console.WriteLine);
         var DeviceIdInput = Console.ReadLine();
         if (!int.TryParse(DeviceIdInput, out var deviceId))

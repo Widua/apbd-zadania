@@ -13,7 +13,7 @@ public class GenerateSummary : ICommand
 
     public void Execute()
     {
-        Console.WriteLine("ID | UserID | DeviceId | StartDate | EndDate | ReturnDate | Cost");
+        Console.WriteLine(_rentalRegistry.RentalTableHeader);
         _rentalRegistry.GetAllRentals().ForEach(Console.WriteLine);
     }
 }

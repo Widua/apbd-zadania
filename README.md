@@ -13,7 +13,7 @@ każdej komendzie w CLI służy osobna klasa imlementująca interfejs command. O
 
 ## Dobre praktyki
 Projekt realizuje dobre praktyki takie jak SOLID, kod powtarza się głównie w miejscach walidacji inputu od użytkownika
-głównie ze względu na to że wraz z potencjalnym rozwojem projektu walidacja np. ID urządzenia może się różnić od walidacji ID wypożyczenia, więc osobiście nie uważam żeby łamało to zasadę DRY.
+głównie ze względu na to że wraz z potencjalnym rozwojem projektu walidacja np. ID urządzenia może się różnić od walidacji ID wypożyczenia, albo w przypadku jednego i drugiego mogłyby być inne komunikaty więc osobiście nie uważam żeby łamało to zasadę DRY.
 Odnośnie zasad solid wygląda to następująco:
 
 * S - Single Responsibility : Zasada ta głównie objawia się głównie w komendach. Realizują one jedno zadanie a operacje na danych delegują do rejestrów(które też tą zasadę spełniają)
