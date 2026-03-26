@@ -23,13 +23,13 @@ public class UserRegistry
         _users.Add(user);
     }
 
-    public User GetUserById(int id)
+    public User? GetUserById(int id)
     {
         foreach (var user in _users)
             if (user.Id == id)
                 return user;
 
-        throw new UserDoesNotExistException();
+        return null;
     }
 
     public List<Student> GetStudents()
@@ -53,12 +53,13 @@ public class UserRegistry
         return result;
     }
 
+    public List<User> GetUsers()
+    {
+        return _users;
+    }
+
     public int GenerateId()
     {
         return !_users.Any() ? 1 : _users.Select(x => x.Id).Max() + 1;
     }
-}
-
-public class UserDoesNotExistException : Exception
-{
 }

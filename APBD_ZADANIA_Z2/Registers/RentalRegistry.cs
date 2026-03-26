@@ -48,4 +48,9 @@ public class RentalRegistry
 
         return result;
     }
+
+    public int GenerateId()
+    {
+        return !_rentals.Any() ? 1 : _rentals.Select(x => x.Id).Max() + 1;
+    }
 }

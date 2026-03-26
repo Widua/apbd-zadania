@@ -1,11 +1,12 @@
 namespace APBD_ZADANIA_Z2.rental;
 
-public class Rental
+public class Rental(int userId, int deviceId, int rentalId, DateTime startDate, DateTime endDate, int cost)
 {
-    public int UserId { get; set; }
-    public int DeviceId { get; set; }
-    public DateTime StartDate { get; set; }
-    public DateTime EndDate { get; set; }
-    public DateTime ReturnDate { get; set; }
-    public int Cost { get; set; }
+    public int UserId { get; set; } = userId;
+    public int DeviceId { get; set; } = deviceId;
+    public DateTime StartDate { get; set; } = startDate;
+    public DateTime EndDate { get; set; } = endDate;
+    public DateTime? ReturnDate { get; set; }
+    public int Cost { get; set; } = cost;
+    public int Id { get; set; } = rentalId;
 }
