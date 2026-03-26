@@ -5,7 +5,7 @@ Dictionary<int, ICommand> cmds = new()
 {
     [1] = new CreateUser(),
     [2] = new RegisterDevice(),
-    [3] = new ShowAvailableDevices(),
+    [3] = new ShowAllDevices(),
     [4] = new ShowRentReadyDevices(),
     [5] = new RentDevice(),
     [6] = new ReturnDevice(),
@@ -20,7 +20,7 @@ while (true)
 
     Console.WriteLine("[1] Dodaj użytkownika do systemu");
     Console.WriteLine("[2] Zarejestruj nowe urządzenie");
-    Console.WriteLine("[3] Wyświetl dostepny sprzet");
+    Console.WriteLine("[3] Wyświetl cały sprzet");
     Console.WriteLine("[4] Wyświetl sprzęt dostepny do wyporzyczenia");
     Console.WriteLine("[5] Wypozycz sprzet uzytkownikowi");
     Console.WriteLine("[6] Zwrocenie sprzetu");

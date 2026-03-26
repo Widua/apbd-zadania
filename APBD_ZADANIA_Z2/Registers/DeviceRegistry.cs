@@ -21,7 +21,17 @@ public class DeviceRegistry
 
     public void AddDevice(Device device)
     {
-        _devices.Add(device);
+        var index = _devices.FindIndex(d => d.Id == device.Id);
+
+        if (index >= 0)
+            _devices[index] = device;
+        else
+            _devices.Add(device);
+    }
+
+    public List<Device> GetAllDevices()
+    {
+        return _devices;
     }
 
     public List<Device> GetDevicesByStatus(DeviceStatus status)
@@ -39,5 +49,10 @@ public class DeviceRegistry
             if (device.Id == id)
                 return device;
         return null;
+    }
+
+    public int GenerateId()
+    {
+        return !_devices.Any() ? 1 : _devices.Select(x => x.Id).Max() + 1;
     }
 }

@@ -22,9 +22,19 @@ public class RentalRegistry
         return _instance;
     }
 
+    public List<Rental> GetAllRentals()
+    {
+        return _rentals;
+    }
+
     public void AddRental(Rental rental)
     {
-        _rentals.Add(rental);
+        var index = _rentals.FindIndex(d => d.Id == rental.Id);
+
+        if (index >= 0)
+            _rentals[index] = rental;
+        else
+            _rentals.Add(rental);
     }
 
     public List<Rental> GetRentalByUserId(int userId)
@@ -47,5 +57,29 @@ public class RentalRegistry
                 result.Add(rental);
 
         return result;
+    }
+
+    public List<Rental> GetActiveRentals()
+    {
+        var result = new List<Rental>();
+        foreach (var rental in _rentals)
+            if (rental.ReturnDate == null)
+                result.Add(rental);
+
+        return result;
+    }
+
+    public Rental? GetRentalById(int id)
+    {
+        foreach (var rental in _rentals)
+            if (rental.Id == id)
+                return rental;
+
+        return null;
+    }
+
+    public int GenerateId()
+    {
+        return !_rentals.Any() ? 1 : _rentals.Select(x => x.Id).Max() + 1;
     }
 }
