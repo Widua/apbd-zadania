@@ -21,3 +21,5 @@ Odnośnie zasad solid wygląda to następująco:
 * L - Liskov Substituion Principle : W każdym przypadku dziedziczenia w aplikacji dzieci implementują i korzystają ze wszystkich funkcjonalności rodziców.
 * I - Interface Segregation Principle : Interfejs jest jeden, ale spełnia tą zasadę bo nie jest duży i o wszystkim, tylko ma jedno zadanie - reprezentuje komendę
 * D - Dependency Injection : Rejestry są tworzone raz i wstrzykiwane przez konstruktor do komend co spełnia tę zasadę.
+
+Do testowania funkcjonalności najchętniej dodałbym testy, ale nie mam czasu i nie umiem ich robić w C#
