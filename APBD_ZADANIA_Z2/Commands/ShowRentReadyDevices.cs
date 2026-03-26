@@ -1,9 +1,20 @@
+using APBD_ZADANIA_Z2.devices;
+using APBD_ZADANIA_Z2.Registers;
+
 namespace APBD_ZADANIA_Z2.Commands;
 
 public class ShowRentReadyDevices : ICommand
 {
+    private readonly DeviceRegistry _deviceRegistry;
+
+    public ShowRentReadyDevices()
+    {
+        _deviceRegistry = DeviceRegistry.GetInstance();
+    }
+
     public void Execute()
     {
-        throw new NotImplementedException();
+        var available = _deviceRegistry.GetDevicesByStatus(DeviceStatus.InStorage);
+        foreach (var device in available) Console.WriteLine(device);
     }
 }
