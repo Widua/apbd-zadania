@@ -9,4 +9,9 @@ public class Rental(int userId, int deviceId, int rentalId, DateTime startDate, 
     public DateTime? ReturnDate { get; set; }
     public int Cost { get; set; } = cost;
     public int Id { get; set; } = rentalId;
+
+    public override string ToString()
+    {
+        return $"[{Id}] | {UserId} | {DeviceId} | {StartDate} | {EndDate} | {ReturnDate} | {Cost}";
+    }
 }

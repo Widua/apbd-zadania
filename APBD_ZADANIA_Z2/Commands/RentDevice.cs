@@ -74,6 +74,9 @@ public class RentDevice : ICommand
 
         var rentalId = _rentalRegistry.GenerateId();
 
+        device.Status = DeviceStatus.Rented;
+        _deviceRegistry.AddDevice(device);
+
         var rental = new Rental(user.Id, device.Id, rentalId, currentDate, endDate, _defaultRentingCost);
         _rentalRegistry.AddRental(rental);
     }
