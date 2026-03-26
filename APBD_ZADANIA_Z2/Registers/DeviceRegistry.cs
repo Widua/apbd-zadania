@@ -21,7 +21,17 @@ public class DeviceRegistry
 
     public void AddDevice(Device device)
     {
-        _devices.Add(device);
+        var index = _devices.FindIndex(d => d.Id == device.Id);
+
+        if (index >= 0)
+            _devices[index] = device;
+        else
+            _devices.Add(device);
+    }
+
+    public List<Device> GetAllDevices()
+    {
+        return _devices;
     }
 
     public List<Device> GetDevicesByStatus(DeviceStatus status)

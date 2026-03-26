@@ -5,7 +5,7 @@ Dictionary<int, ICommand> cmds = new()
 {
     [1] = new CreateUser(),
     [2] = new RegisterDevice(),
-    [3] = new ShowAvailableDevices(),
+    [3] = new ShowAllDevices(),
     [4] = new ShowRentReadyDevices(),
     [5] = new RentDevice(),
     [6] = new ReturnDevice(),
